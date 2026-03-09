@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArtiQ — Искусство чёткой речи</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="vintage-overlay"></div>
+    
+    <header class="main-header">
+        <div class="header-content">
+            <h1 class="logo">Arti<span>Q</span></h1>
+            <p class="tagline">Искусство чёткой речи</p>
+        </div>
+        <nav class="main-nav">
+            <button onclick="showSection('trainer')" class="nav-btn active">Тренажёр</button>
+            <button onclick="showSection('about')" class="nav-btn">Зачем это нужно?</button>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- СЕКЦИЯ ТРЕНАЖЁРА -->
+        <section id="trainer" class="section active">
+            <div class="vintage-card">
+                <div class="card-header">
+                    <h2>Тренажёр речи</h2>
+                    <div class="decorative-line"></div>
+                </div>
+
+                <div class="mode-selection">
+                    <label>Выберите упражнение:</label>
+                    <select id="mode-select" onchange="changeMode()">
+                        <option value="tongue_twisters">✦ Скороговорки</option>
+                        <option value="breathing">✦ Дыхание и темп</option>
+                        <option value="sounds">✦ Сложные звуки</option>
+                        <option value="emotions">✦ Эмоциональная окраска</option>
+                    </select>
+                </div>
+
+                <div class="exercise-display">
+                    <div class="exercise-text" id="exercise-text">
+                        Нажмите «Начать упражнение» для начала тренировки
+                    </div>
+                    <p class="hint" id="mode-hint">Совет появится здесь</p>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-primary" onclick="generateExercise()">
+                        Начать упражнение
+                    </button>
+                    <button class="btn btn-record" id="record-btn" onclick="toggleRecording()">
+                        Записать
+                    </button>
+                    <button class="btn btn-secondary" onclick="startRecognition()">
+                        Распознать речь
+                    </button>
+                </div>
+
+                <div id="result-box" class="result-box hidden">
+                    <div class="status" id="status-badge">Ожидание</div>
+                    <div class="result-content">
+                        <p class="result-label">Оригинал:</p>
+                        <p class="original-text" id="original-text">...</p>
+                        <p class="result-label">Распознано:</p>
+                        <p class="transcript" id="recognized-text">...</p>
+                        <p class="feedback" id="feedback-msg"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- СЕКЦИЯ О ПРОЕКТЕ (РАСШИРЕННАЯ) -->
+        <section id="about" class="section">
+            <div class="vintage-card about-section">
+                <div class="card-header">
+                    <h2>Зачем это нужно?</h2>
+                    <div class="decorative-line"></div>
+                </div>
+
+                <div class="about-content">
+                    <div class="about-text">
+                        <p class="lead">
+                            В эпоху цифровой коммуникации чёткая речь становится искусством, 
+                            которое открывает двери к успеху.
+                        </p>
+                        
+                        <div class="benefits-classical">
+                            <div class="benefit-classical">
+                                <div class="benefit-icon">🎓</div>
+                                <h3>Учёба</h3>
+                                <p>Уверенная защита работ и выступлений</p>
+                            </div>
+                            <div class="benefit-classical">
+                                <div class="benefit-icon">💼</div>
+                                <h3>Карьера</h3>
+                                <p>Влияние и убедительность в общении</p>
+                            </div>
+                            <div class="benefit-classical">
+                                <div class="benefit-icon">🎭</div>
+                                <h3>Самовыражение</h3>
+                                <p>Ясность мысли через ясность речи</p>
+                            </div>
+                        </div>
+
+                        <div class="philosophy-text">
+                            <h3>Философия проекта</h3>
+                            <p>
+                                Мы создали минималистичный интерфейс, чтобы ничто не отвлекало 
+                                вас от главного — совершенствования вашей речи. Как в классической 
+                                школе красноречия: только вы, ваш голос и стремление к совершенству.
+                            </p>
+                        </div>
+
+                        <!-- НОВАЯ ИНФОРМАЦИЯ -->
+                        <div class="extended-info">
+                            <h3>Почему дикция важна в современном мире</h3>
+                            <div class="info-blocks">
+                                <div class="info-block">
+                                    <h4>📊 Исследования говорят</h4>
+                                    <p>По данным Гарвардского университета, люди с чёткой дикцией воспринимаются как более компетентные на 73%. Первое впечатление формируется за 7 секунд, и голос играет ключевую роль.</p>
+                                </div>
+                                <div class="info-block">
+                                    <h4>🎤 Для публичных выступлений</h4>
+                                    <p>95% людей боятся публичных выступлений. Правильная дикция снижает тревожность и повышает уверенность. Аудитория прощает ошибки в контенте, но не в произношении.</p>
+                                </div>
+                                <div class="info-block">
+                                    <h4>💻 В цифровую эпоху</h4>
+                                    <p>Видеозвонки, подкасты, голосовые сообщения — 80% коммуникации теперь происходит через голос. Чёткая речь экономит время и снижает недопонимание в 4 раза.</p>
+                                </div>
+                                <div class="info-block">
+                                    <h4>🧠 Для здоровья мозга</h4>
+                                    <p>Артикуляционная гимнастика улучшает кровоснабжение мозга, развивает память и замедляет когнитивное старение. 10 минут в день — инвестиция в здоровье.</p>
+                                </div>
+                                <div class="info-block">
+                                    <h4>👥 Для лидерства</h4>
+                                    <p>Исследование LinkedIn показало: руководители с поставленной речью получают продвижение на 40% быстрее. Голос — инструмент влияния №1.</p>
+                                </div>
+                                <div class="info-block">
+                                    <h4>📱 Для социальных сетей</h4>
+                                    <p>Видео с чёткой речью набирают в 3 раза больше просмотров. TikTok, YouTube, Instagram — везде голос стал ключевым фактором успеха контента.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cta-container">
+                            <button class="btn btn-primary btn-large" onclick="showSection('trainer')">
+                                Начать тренировку
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <p>ArtiQ © 2026</p>
+            <p class="footer-tagline">Совершенствуя речь, совершенствуешь мысль</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
